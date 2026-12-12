@@ -71,6 +71,14 @@ def inspect(path):
                       activities=len(apk.get_activities()), permissions=sorted(apk.get_permissions()),
                       components={n: h for n, h in files.items() if n.endswith(('.dex', '.so', '.bin'))
                                   or n in ('AndroidManifest.xml', 'resources.arsc', 'res/raw/readme.txt')})
+        result['manifest_backup'] = {k: apk.get_attribute_value('application', k)
+                                     for k in ('allowBackup', 'fullBackupContent')}
+        props = z.read('assets/crashlytics-build.properties').decode().splitlines()
+        result['build_timestamp_comment'] = next(line[1:] for line in props
+                                                 if line.startswith('#') and line[-4:].isdigit())
+        for module in ('firebase-analytics', 'firebase-core'):
+            lines = z.read(module + '.properties').decode().splitlines()
+            result[module] = next(s.split('=', 1)[1] for s in lines if s.startswith('version='))
         for group in ('lib/', 'assets/', 'res/raw/'):
             items = [(k, v) for k, v in files.items() if k.startswith(group)]
             result[group] = [len(items), sha(json.dumps(items).encode())]

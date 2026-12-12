@@ -71,6 +71,13 @@
       "lib/x86_64/libconstant.so": "a4484b053e4f034890368ee4e08c21ca709b4da86f4cc7a1bea7748088414ddd",
       "resources.arsc": "cb772a249b1d295fb49df7c9cc1ebd41478cf740f73b736f2f87db5b79835b3e"
     },
+    "manifest_backup": {
+      "allowBackup": "true",
+      "fullBackupContent": "false"
+    },
+    "build_timestamp_comment": "Thu Aug 15 18:08:46 PDT 2019",
+    "firebase-analytics": "16.4.0",
+    "firebase-core": "16.0.8",
     "lib/": [
       15,
       "ebc34bbfac102383e7d7ee1084f588565bc7bbb27b139ce3119703265f786ca5"
@@ -185,6 +192,13 @@
       "res/raw/readme.txt": "776ba2595f7cc0389503401c0b15531b1bebebb788c205ba7deef60eb6464760",
       "resources.arsc": "f3b1406c83c258dc414cea0f968edbaff18c48850e1cf8fd037ab81d4092260e"
     },
+    "manifest_backup": {
+      "allowBackup": "true",
+      "fullBackupContent": "false"
+    },
+    "build_timestamp_comment": "Sun Feb 02 21:25:40 PST 2020",
+    "firebase-analytics": "16.4.0",
+    "firebase-core": "16.0.8",
     "lib/": [
       23,
       "315f28e4390dc31aa5ef19e66d21d6d7da1eb9d3c41e18d956467748cfa8e652"
@@ -277,6 +291,13 @@
       "lib/x86_64/libconstant.so": "a4484b053e4f034890368ee4e08c21ca709b4da86f4cc7a1bea7748088414ddd",
       "resources.arsc": "e227fb059d98a32f9791f016ec5dae09954a465e154d8aeb1cbc4dab393632e6"
     },
+    "manifest_backup": {
+      "allowBackup": "true",
+      "fullBackupContent": "false"
+    },
+    "build_timestamp_comment": "Wed Jun 09 01:23:04 UYT 2021",
+    "firebase-analytics": "16.4.0",
+    "firebase-core": "16.0.8",
     "lib/": [
       15,
       "4d7b07fa9f3fa02c92319c59e2bb3fa8ec36fa55569e1f38dffba4bd43618fa9"

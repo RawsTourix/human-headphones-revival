@@ -35,6 +35,8 @@
 | S29 | Human+Headphones_653605_5ae088d5_APKPure.apk | Локальный образец с OTA и bootcode |
 | S30 | Human+Headphones_1362323_dd7d27d7_APKPure.apk | Локальный образец, получен от пользователя |
 | S31 | [Android APK Signature Scheme v2](https://source.android.com/docs/security/features/apksigning/v2) | 0x0104, секции и разбиение на блоки |
+| S32 | [ST LSM6DSL](https://www.st.com/resource/en/datasheet/lsm6dsl.pdf) | Описание IMU, не свидетельство монтажа |
+| S33 | [Azoteq IQS620A](https://www.azoteq.com/images/stories/pdf/iqs620_datasheet.pdf) | Родственный датчик, суффикс в DEX неизвестен |
 
 2026-12-12. S28–S30 — [заявленный источник APKPure](https://apkpure.com/ru/human-headphones/com.human.sound), [контрольные суммы](../04-original-app/evidence.json). Сайт повторно не подтверждён. Проверены сами файлы. Сверены S31 и описание RACE в S18, код этих проектов не импортирован.
 
