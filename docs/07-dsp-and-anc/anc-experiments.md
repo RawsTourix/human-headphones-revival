@@ -50,3 +50,26 @@ Toy plant: два независимых равномерных источник
 The artificial primary path is exactly representable by a short causal inverse; the numbers are **only a numerical correctness check**, not acoustic attenuation, not a ranking of algorithms and not evidence of Human support. Constant feedback slightly increases broadband toy noise; it has not been optimized. Feedback model poles are checked for the assumed scalar loop only. Exact music-only compensation with known paths is a sanity test, not evidence of music preservation with real model mismatch. No audio files, real microphones, measured SOFA, robust SOS design or stereo coupling exercised.
 
 Run: see [bench README](../../research/anc-bench/README.md). Local report SHA-256 and provenance in research log. Root regression suite not rerun; existing code untouched.
+
+## Первый прогон на измеренных трактах · 2026-12-12
+
+CONFIRMED (offline reference only). Адаптер Hearpiece V3 фиксирует SHA-256 всех 4 файлов и использует полный HRIR/DriverResponse; см. [акустические данные](acoustic-data.md). Версия d06635c12e3606d449326fde4b1c6187ba319205, Windows Python 3.11.9 / NumPy 2.1.3: 16/16 тестов PASS за 4,966 с (12 прежних + 4 проверки карты каналов, причинности, масштаба и ошибок). Затем sweep-код 227bb28f0a1530ae0b4a47187c1604ebe1ee2847 действительно выполнен. Общепроектные APK тесты не повторялись.
+
+Условия: 66150 отсчётов (1,5 с) при 44100 Гц, оценка второй половины; одна левая сторона, один фронтальный источник 0°/0° (запись ETSI train L как приближённое возбуждение, causal Butterworth bandpass 60–500 Гц и unit RMS), музыка L с общим коэффициентом 0,03, два опорных MIC, один error, отдельный eardrum. Модельные масштабы: 0,002 Pa на единицу источника, 0,1 V на единицу команды, 100 цифровых единиц/Pa. Они выбраны для эксперимента, не измерены у Human. Вторичный/паразитный модельный тракт первой посадки использован также на второй. Дополнительная причинная задержка драйвера 45 отсчётов. 128 коэффициентов на reference, bound norm=8, command_limit=1. Noise+music residual в eardrum относительно matched music-only off; при адаптации/нелинейности это контрфактический остаток, а не идеально отделённый шум.
+
+Первый шаг mu=0,03, epsilon=1e-8 привёл к клиппингу и защёлкиванию fault в обеих посадках. Нулевое ослабление в оценочном интервале означает выключившийся ANC, а не успешный режим. Файл anc-measured-d06635c.json, SHA-256 9f38befb05b930bf5d61eb9c1b7aba52c9a4bafbabc8a38f8d9c22a0b4e18884. Время off в этом первоначальном отчёте измеряло только расчёт метрик; для производительности не использовать, исправлено в sweep.
+
+Sweep на посадке 1 с epsilon=0,001, без перенастройки на посадке 2:
+
+| mu | 60–500 Hz attenuation dB, insertion 1 | total residual dB | clips / fault |
+|---:|---:|---:|---|
+| 0 (off) | 0 | 0 | 0 / no |
+| 0.0001 | -0.0484 | +0.2960 | 0 / no |
+| 0.0003 | -0.5483 | +0.4731 | 0 / no |
+| 0.001 | -1.3322 | +0.5459 | 0 / no |
+| 0.003 | -2.1264 | -4.8017 | 0 / no |
+| 0.01 | 0 (disabled) | 0 (disabled) | 1 / yes |
+
+Код выбирает лучший неклиппирующий адаптивный кандидат mu=0,0001 только для диагностического переноса; ANC-off фактически лучше его в целевой полосе посадки 1. На посадке 2 с тем же mu и моделью посадки 1: +0,0481 дБ (60–500 Гц), +0,0469 дБ total, 0 clips. Значимое ослабление **не достигнуто**, обе попытки зарегистрированы FAIL по цели ANC, не по исполнению программы. Это проверка переноса на другой fit с тем же сигналом, не независимая проверка сцены. Отчёт anc-measured-sweep-227bb28.json, SHA-256 05058e0573d1ac7277efe801c3df147e8acbb375f9dbc6aa9da938320f1d5525. Приватные записи и отчёты не публикуются.
+
+Следующая диагностика: оценить нижнюю границу остатка посредством регуляризованного causal fixed FIR (отдельно от noncausal frequency-domain oracle), сравнить reference preview и secondary delay, спектр/coherence; построить комплексно согласованный low-latency causal secondary approximation и контролировать ошибки ниже/выше полосы. Проверять noise-only перед music mismatch, использовать band-aware adaptation и регуляризацию. Не подбирать шаг бесконечно без проверки достижимости. Robust SOS, MEMS, bilateral model и длительные/held-out сцены не реализованы.
