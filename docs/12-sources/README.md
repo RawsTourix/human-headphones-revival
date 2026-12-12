@@ -110,3 +110,7 @@ S71 URL: https://www.geekwire.com/2019/seattle-startup-human-looks-stand-distinc
 | S82 | [Описание EV → DV → MP](https://www.coroflot.com/adamjossem/profile) | REPORTED, промышленный дизайн, взаимодействие с Terrazign и Stratos PD, не доказательство поставки электроники |
 
 S36 дополнительно проверен по стр. 19, 21–22. PDF просмотрены онлайн. Строки хешей в URL не считались локальными SHA. Макеты Blend перечислены в [аппаратном разделе](../02-hardware/README.md).
+
+## S29 и S34 · повторная проверка
+
+[Метод и ограничения](../06-firmware/boot251-reconstruction.md). S34 Rev. E, локальный PDF SHA-256 70711f177d6387aa8889d0a28c5d0e459f793dd0bfdf7daaf1b1c23e573974ad. pypdf 5.5.0, PDF 23–25, 29, 34, 51, 145–150. Использованы обозначения регистров, порядок байтов и поля MOV.
