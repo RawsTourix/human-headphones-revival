@@ -77,3 +77,7 @@ Sweep на посадке 1 с epsilon=0,001, без перенастройки 
 ## Синтез фиксированного причинного эталона
 
 [Отдельный отчёт о достижимости](causal-feasibility.md): 24 конфигурации, 20 тестов, guard sweep и streaming с двумя источниками без музыки. Целевая полоса реальной сцены не подавлена значимо. Следующий этап PSD/CSD и независимые шумовые сцены до возврата к адаптации.
+
+## Noise-weighted fixed FIR
+
+[Отдельный отчёт](spectral-design.md): статистика шумов, 16 вариантов, disjoint time windows, aircraft holdout, CSD vs time-domain, mismatch leakage. Целевая полоса транспорта подавлена менее 1 дБ, 60–100 усиливаются; следующие работы — low-frequency constrained synthesis. Не считать T05/T06 завершёнными.
