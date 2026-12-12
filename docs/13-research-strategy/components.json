@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "scope": "candidates only; no physical profile",
+  "unknown": null,
+  "roles": {
+    "left": null,
+    "right": null
+  },
+  "limits": {
+    "sample_rate_hz": null,
+    "mic_count": null,
+    "flash_bytes": null,
+    "dsp_cycles": null,
+    "latency_ns": null
+  },
+  "nodes": {
+    "phone": "Android",
+    "link": "HumanAirohaLink",
+    "mock": "MockAirohaLink",
+    "left": "1701 L",
+    "right": "1702 R",
+    "soc": "AB1528",
+    "bsam": "BSAM",
+    "lsam": "LSAM",
+    "nxp": "NXP",
+    "audio": "Cirrus",
+    "flash": "storage",
+    "imu": "LSM6DSL",
+    "touch": "IQS620",
+    "mic": "mic ports",
+    "drivers": "speaker outputs",
+    "air": "acoustics"
+  },
+  "edges": [
+    {
+      "from": "phone",
+      "to": "link",
+      "port": "manager",
+      "status": "CONFIRMED",
+      "scope": "APK",
+      "evidence": [
+        "S29"
+      ]
+    },
+    {
+      "from": "phone",
+      "to": "mock",
+      "port": "factory boolean",
+      "status": "CONFIRMED",
+      "scope": "APK",
+      "evidence": [
+        "S29"
+      ]
+    },
+    {
+      "from": "link",
+      "to": "soc",
+      "port": "BLE command/notification",
+      "status": "HYPOTHESIS",
+      "scope": "physical endpoint",
+      "evidence": [
+        "S27",
+        "S29"
+      ]
+    },
+    {
+      "from": "left",
+      "to": "right",
+      "port": "NFMI 10.5 MHz",
+      "status": "HYPOTHESIS",
+      "scope": "peer topology",
+      "evidence": [
+        "S36"
+      ]
+    },
+    {
+      "from": "soc",
+      "to": "flash",
+      "port": "code storage",
+      "status": "HYPOTHESIS",
+      "scope": "internal or external",
+      "evidence": [
+        "S29"
+      ]
+    },
+    {
+      "from": "soc",
+      "to": "bsam",
+      "port": "XSAM OTA",
+      "status": "HYPOTHESIS",
+      "scope": "internal route",
+      "evidence": [
+        "S29"
+      ]
+    },
+    {
+      "from": "soc",
+      "to": "lsam",
+      "port": "XSAM OTA",
+      "status": "HYPOTHESIS",
+      "scope": "internal route",
+      "evidence": [
+        "S29"
+      ]
+    },
+    {
+      "from": "soc",
+      "to": "nxp",
+      "port": "NFMI control",
+      "status": "HYPOTHESIS",
+      "scope": "chip assignment",
+      "evidence": [
+        "S29",
+        "S36"
+      ]
+    },
+    {
+      "from": "soc",
+      "to": "audio",
+      "port": "mode control",
+      "status": "HYPOTHESIS",
+      "scope": "bus",
+      "evidence": [
+        "S29"
+      ]
+    },
+    {
+      "from": "imu",
+      "to": "soc",
+      "port": "motion",
+      "status": "HYPOTHESIS",
+      "scope": "sensor",
+      "evidence": [
+        "S29",
+        "S32"
+      ]
+    },
+    {
+      "from": "touch",
+      "to": "soc",
+      "port": "contact",
+      "status": "HYPOTHESIS",
+      "scope": "sensor",
+      "evidence": [
+        "S29",
+        "S33"
+      ]
+    },
+    {
+      "from": "mic",
+      "to": "audio",
+      "port": "input",
+      "status": "HYPOTHESIS",
+      "scope": "routing",
+      "evidence": [
+        "S08",
+        "S29"
+      ]
+    },
+    {
+      "from": "audio",
+      "to": "drivers",
+      "port": "playback",
+      "status": "HYPOTHESIS",
+      "scope": "routing",
+      "evidence": [
+        "S29"
+      ]
+    },
+    {
+      "from": "drivers",
+      "to": "air",
+      "port": "secondary path",
+      "status": "UNVERIFIED",
+      "scope": "fixture",
+      "evidence": [
+        "S08"
+      ]
+    },
+    {
+      "from": "air",
+      "to": "mic",
+      "port": "feedback",
+      "status": "UNVERIFIED",
+      "scope": "fixture",
+      "evidence": [
+        "S08"
+      ]
+    }
+  ]
+}
