@@ -1,0 +1,36 @@
+# 12 — Реестр источников
+
+Дата регистрации: 2026-12-12. URL из предыдущего обсуждения и известные официальные страницы инструментов. **Не все ссылки повторно проверены в этой сессии**; статус регистрации не означает доступность файла или подтверждение каждой характеристики. При будущей проверке добавлять дату, точную цитату/страницу/рисунок, версию и локальный хеш (если законно архивировать). Для PDF проверять оригинальные страницы, а не только извлеченный текст.
+
+| ID | Источник | Что искать / ограничения |
+|---|---|---|
+| S01 | [Human Headphones](https://humanheadphones.com/) | Официальное описание функций; доступность сегодня проверить |
+| S02 | [Zebulun Abalos — The Human App](https://www.zbln.co/the-human-app) | UI, BLE, OTA, не спецификация |
+| S03 | [Human Headphones case study](https://www.zbln.co/human-headphones) | UX/hardware interactions |
+| S04 | [FCC 1701 internal photos](https://fccid.io/2ARJG-1701/Internal-Photos/Internal-Photos-Revised-4232803) | Левая чашка, ревизия |
+| S05 | [FCC 1702 internal photos](https://fccid.io/2ARJG-1702/Internal-Photos/Internal-Photos-Revised-4232992) | Правая чашка, ревизия |
+| S06 | [FCC 1701 external photos](https://fccid.io/2ARJG1701/External-Photos/External-Photos-4232804) | Корпус |
+| S07 | [FCC 1701 label](https://fccid.io/2ARJG1701/Label/Label-Info-4232806) | Маркировка |
+| S08 | [US20210090548A1](https://patents.google.com/patent/US20210090548A1/en) | Translation system, микрофоны/ANC как вариант |
+| S09 | [FCC AB152x](https://fccid.io/UOWAB152X) | Семейство Airoha |
+| S10 | [AB1520H documentation](https://device.report/m/5a140311330853910c1102e027bea9247939690bb31aa70bcd1071610229b091.pdf) | Родственный SoC, не AB1528 |
+| S11 | [AB1528 Evaluation Kit](https://pnwscientific.com/products/airoha-ab1528-bluetooth-evaluation-kit) | Историческое объявление, не SDK |
+| S12 | [Airoha Flash Tool manual](https://manuals.plus/m/bb9fade38ade9dacbbd4f70f942d10a526622e5f08af7d080ee92e77402e2053) | Стороннее зеркало; версия/совместимость неизвестны |
+| S13 | [Human app archive](https://human-headphones.appstor.io/) | Метаданные, не установщик |
+| S14 | [Human App Store](https://apps.apple.com/us/app/human-headphones/id1266365579) | Оригинальный ID; недоступность у пользователя |
+| S15 | [AirohaHeadset App](https://apps.apple.com/us/app/airohaheadset-app/id1097005483) | Установлено пользователем, не проверено на Human |
+| S16 | [Reddit: Human Headphones app](https://www.reddit.com/r/headphonesindia/comments/1i0k3hx/human_headphones_app/) | Свидетельство APK, без файла |
+| S17 | [US20190129684A1](https://patents.google.com/patent/US20190129684A1/en) | Патентный источник, проверить детали |
+| S18 | [RACE Toolkit](https://github.com/auracast-research/race-toolkit) | Проверить версии/целевые чипы |
+| S19 | [Airoha FOTA Mod](https://github.com/auracast-research/airoha-fota-mod) | Контейнеры OTA, не применять напрямую |
+| S20 | [Airoha Firmware Parser](https://github.com/ramikg/airoha-firmware-parser) | Анализ образов |
+| S21 | [FlyEQ](https://github.com/janhurn9400/FlyEQ) | Референс приложения, AB157x |
+| S22 | [Gadgetbridge](https://gadgetbridge.org/) | Архитектура |
+| S23 | [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | Проверить ISA/декомпилятор |
+| S24 | [JADX](https://github.com/skylot/jadx), [Bleak](https://github.com/hbldh/bleak), [Wireshark](https://www.wireshark.org/), [nRF Connect](https://apps.apple.com/us/app/nrf-connect-for-mobile/id1054362403) | Исследовательские инструменты |
+| S25 | [GeekWire — поисковый индекс Human Headphones](https://www.geekwire.com/?s=Human+Headphones) | Восстановить конкретные статьи 2018/2019 о EV2 и сокращениях; это поиск, не первичная цитата |
+| S26 | Gear Patrol, GYMCADDY, One Cut Reviews | Названия ранее упомянутых обзорщиков; точные URL не сохранены в обсуждении, найти и проверить |
+| S27 | Пользовательские фото IMG_2882/2883, IMG_2960/2961, IMG_2962/2963 | Локальные наблюдения; не опубликованы, без независимой проверки происхождения плат |
+
+## Незакрытые источники
+Точный AB1528 datasheet и SDK; Android package ID, оригинальные IPA/APK и OTA, исходные материалы бывших инженеров; точные ссылки на обзоры и исторические новости. Проверять существование и лицензию открытых репозиториев до использования кода. Не считать отсутствие результатов поиска доказательством отсутствия материалов.
