@@ -100,7 +100,7 @@ def make_plant(hrir, driver, side, delay):
     return p,s,errors
 
 
-def design(p,s,indices,taps=128,regularization=.001):
+def design(p,s,indices,taps=128,regularization=.001,ear_guard=0.):
     """Minimize internal error (not eardrum truth) + command + weight norm.
     Flat equal source PSD within bands. Fit only selected directions.
     """
@@ -121,6 +121,13 @@ def design(p,s,indices,taps=128,regularization=.001):
     command=(xmat*(.05*weight[:,None,None])).reshape(-1,2*taps)
     a=np.concatenate([a,command],axis=0)
     target=np.r_[target,np.zeros(len(command),complex)]
+    if ear_guard > 0:
+        # Additional training-only eardrum residual penalty outside ANC band.
+        guard = np.sqrt(ear_guard*np.where(f>2000,.02,1.))* (f>=500)
+        guard_a=(xmat*s[3,use][:,None,None]*guard[:,None,None]).reshape(-1,2*taps)
+        guard_b=(-p[indices,3,:][:,use].T*guard[:,None]).ravel()
+        a=np.concatenate([a,guard_a],axis=0)
+        target=np.r_[target,guard_b]
     ridge=regularization*float(np.mean(np.sum(abs(a)**2,axis=0)))
     return real_ridge(a,target,ridge).reshape(2,taps)
 
