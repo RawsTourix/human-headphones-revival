@@ -57,6 +57,19 @@
 
 S04/S05 — повторно проверены метаданные 4232803 и 4232992, 3 и 5 страниц. S08, S17, S32, S34 — PDF сохранены локально с контрольными суммами. S10/S33 — прямая загрузка PDF вернула HTTP 403. S27 — повторно проверены IMG_2960 и IMG_2961, IMG_2962/2963 показывают карточку AirohaHeadset. Не публиковать исходные фото и листинги.
 
+## Аппаратное уточнение · 2026-12-12
+
+| ID | Источник | Статус |
+|---|---|---|
+| S66 | [CS47L85 v4.2](https://statics.cirrus.com/pubs/proDatasheet/CS47L85_v4.2.pdf) | CONFIRMED public datasheet; локальная копия зарегистрирована; кандидат |
+| S67 | [CS47L90 F3](https://statics.cirrus.com/pubs/proDatasheet/CS47L90_F3.pdf) | CONFIRMED public datasheet; локальная копия зарегистрирована; кандидат |
+| S68 | [Linux Madera core driver](https://kernel.googlesource.com/pub/scm/linux/kernel/git/sunxi/linux/+/d84835b118ed8c14c21fa056ca54014b2eff068b/drivers/mfd/madera-core.c) | CONFIRMED silicon IDs; не протокол Human |
+| S69 | [Human Headphones design case study](https://www.zbln.co/human-headphones) | REPORTED voice activation/design; не BOM |
+| S70 | NXP NXH2280 / NXH2261 NFMI product families | REPORTED contemporaneous candidates; точный чип не установлен |
+| S71 | GeekWire, launch coverage Human Headphones, August 2019 | REPORTED six microphones; топология неизвестна |
+
+S04/S05: все 8 страниц внутренних фотографий просмотрены; прямой PDF на ноутбуке недоступен (403). Прямые ссылки и локальные SHA двух даташитов в [отчёте](../02-hardware/cirrus-identification.md). S66–S71 зарезервированы отдельно от S44–S65 в открытых ANC PR.
+
 ## Акустические данные · 2026-12-12
 
 | ID | Источник | Применимость и статус |
