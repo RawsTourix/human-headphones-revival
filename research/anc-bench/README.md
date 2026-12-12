@@ -25,3 +25,14 @@ python -m anc_bench.measured_demo --sofa-dir C:\Human-Headphones-Research\origin
 ```
 
 The adapter accepts only the four verified DV0001 V3 files by SHA-256, keeps full measured IRs, maps left/right independently, and uses explicit relative scaling and added delay. This conservative causalization adds 45 samples to the driver time axis relative to documented nominal zero. It is not a low-latency physical reconstruction. The demo runs only the left side; other side is supported by the loader and synthetic mapping tests. Train-L excitation is an approximate directional proxy, not recovered pressure field. Best nonfault trial did not improve target-band noise on insertion 1; do not call selected mu an accepted setting. See docs for results. The preceding synthetic-only description is the scope of the first core; measured support is limited to this extension.
+
+## Frequency-domain feasibility and fixed streaming diagnostic
+
+With optional measured dependencies and PYTHONPATH as above:
+
+```powershell
+python -m anc_bench.feasibility --sofa-dir <private-sofa-dir> --report <new-local-report.json>
+python -m anc_bench.guard_demo --sofa-dir <private-sofa-dir> --inputs <private-input-dir> --report <new-local-report.json>
+```
+
+First command fits regularized real causal FIRs for flat source spectra, compares delay approximations and target-specific noncausal oracle. Second applies training-only guard penalty and validates fixed streaming against independent convolution using two recorded proxy sources. These are diagnostics, not an accepted controller. See docs/07-dsp-and-anc/causal-feasibility.md. No audio playback.
