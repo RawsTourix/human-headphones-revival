@@ -56,3 +56,13 @@
 | S40 | [Android View](https://developer.android.com/reference/android/view/View#GONE) | GONE=8, интерпретация поля видимости |
 
 S04/S05 — повторно проверены метаданные 4232803 и 4232992, 3 и 5 страниц. S08, S17, S32, S34 — PDF сохранены локально с контрольными суммами. S10/S33 — прямая загрузка PDF вернула HTTP 403. S27 — повторно проверены IMG_2960 и IMG_2961, IMG_2962/2963 показывают карточку AirohaHeadset. Не публиковать исходные фото и листинги.
+
+## Акустические данные · 2026-12-12
+
+| ID | Источник | Применимость и статус |
+|---|---|---|
+| S41 | [The Hearpiece Database, Zenodo](https://zenodo.org/records/4280526), [SOFA mirror](https://sofacoustics.org/data/database/the%20hearpiece%20database/) | CONFIRMED: документация V3, стр. 1–3, и четыре локальных SOFA прочитаны; версия файлов зеркала относительно V3 ещё не сверена. CC BY-SA 4.0 по документации. |
+| S42 | [DEMAND, Zenodo](https://zenodo.org/records/1227121) | CONFIRMED: TMETRO_48k.zip и TBUS_48k.zip проверены по MD5, распакованы; по 16 каналов. Не геометрия Human или Hearpiece. |
+| S43 | [ETSI ES 202 396-1 — Binaural Signals](https://docbox.etsi.org/Reference/STQ/ES%20202%20396-1/Binaural_Signals/) | CONFIRMED: три 30-секундных WAV и текст лицензии CC BY 4.0 сохранены, WAV полностью прочитаны; контрольные суммы издателя не проверены. |
+
+Локальный реестр содержит SHA-256 и пути артефактов. Сами данные и музыкальный файл не публикуются. Ссылки на алгоритмы и референсные MEMS-компоненты будут зарегистрированы отдельно после повторной технической проверки.
