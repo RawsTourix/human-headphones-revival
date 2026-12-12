@@ -34,9 +34,16 @@ def experiment(samples=12000, seed=1528):
         mu = .5 if name == "fxlms" else .06
         run = Bench(paths,ControlConfig(mode=name,taps=12,mu=mu,
                     feedback_gain=gain),model).run(q)
+        off_power = float(np.mean(baseline.receivers[region,-1]**2))
+        on_power = float(np.mean(run.receivers[region,-1]**2))
+        floor = 1e-20
+        lower_bound = (float(10*np.log10(off_power/floor))
+                       if off_power > floor and on_power <= floor else None)
         results[name] = dict(
             error_db=attenuation_db(baseline.error[region],run.error[region]),
             eardrum_db=attenuation_db(baseline.receivers[region,-1],run.receivers[region,-1]),
+            eardrum_off_power=off_power,eardrum_on_power=on_power,
+            eardrum_db_lower_bound=lower_bound,metric_floor=floor,
             peak=float(np.max(np.abs(run.applied))),clips=int(run.clipped.sum()),
             fault=bool(run.fault[-1]))
     return dict(scope="synthetic exactly matched normalized plant, no Human claims",

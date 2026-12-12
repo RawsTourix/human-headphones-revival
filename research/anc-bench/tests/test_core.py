@@ -111,7 +111,13 @@ class CoreTests(unittest.TestCase):
         data=experiment()
         for mode in ("fxlms","fxnlms","hybrid"):
             result=data["results"][mode]
-            self.assertGreater(result["eardrum_db"],15.)
+            measured=result["eardrum_db"]
+            if measured is None:
+                self.assertLessEqual(result["eardrum_on_power"],result["metric_floor"])
+                self.assertGreater(result["eardrum_off_power"],result["metric_floor"])
+                self.assertGreater(result["eardrum_db_lower_bound"],15.)
+            else:
+                self.assertGreater(measured,15.)
             self.assertEqual(result["clips"],0)
             self.assertFalse(result["fault"])
 
