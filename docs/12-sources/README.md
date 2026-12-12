@@ -79,3 +79,16 @@ S04/S05: все 8 страниц внутренних фотографий пр�
 | S43 | [ETSI ES 202 396-1 — Binaural Signals](https://docbox.etsi.org/Reference/STQ/ES%20202%20396-1/Binaural_Signals/) | CONFIRMED: три 30-секундных WAV и текст лицензии CC BY 4.0 сохранены, WAV полностью прочитаны; контрольные суммы издателя не проверены. |
 
 Локальный реестр содержит SHA-256 и пути артефактов. Сами данные и музыкальный файл не публикуются. Ссылки на алгоритмы и референсные MEMS-компоненты будут зарегистрированы отдельно после повторной технической проверки.
+
+## Дополнение по аппаратуре
+
+S36: [полный NFMI report](https://fccid.io/m/58a108c9247edccd4165256f5c9644952b8f3b050b93619015b122a66c8b53cc.pdf), стр. 5–6 прочитаны и визуально проверены. Архитектура радио и названия инструментов подтверждены документом.
+
+| ID | Источник | Статус |
+|---|---|---|
+| S72 | [FCC confidentiality request, 1702](https://fccid.io/m/b86602ab4d9c949b54bc47a22d7ad5be204e5d74e84aca7504176b981709059c.pdf) | CONFIRMED: отмечены block diagrams, operational description, schematics; BOM не отмечена |
+| S73 | [Human official site](https://humanheadphones.com/) | REPORTED manufacturer specifications, section What's inside/Blend |
+| S74 | [Nonfiction design case](https://www.nonfiction.design/projects/human) | REPORTED project design partner: capacitive touch, Hall effect |
+| S75 | [Maestro engineer case study](https://www.faisalalshaker.com/human-headphones) | REPORTED firsthand engineer: hook subsystem components |
+
+S71 URL: https://www.geekwire.com/2019/seattle-startup-human-looks-stand-distinctive-399-ear-wireless-headphones/ . Новые PDF прочитаны через web; локально не скачаны.
