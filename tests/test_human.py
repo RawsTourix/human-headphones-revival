@@ -75,3 +75,22 @@ class Offline(unittest.TestCase):
             self.assertEqual(result['airoha.bins']['layout'], 'unrecognized')
             prefs.write_text('<bad')
             self.assertEqual(report(root)['preferences'], 'unrecognized')
+
+    def test_advertisement(self):
+        from tools.human import advertisement
+        for role, name in [('52', 'Creator'), ('4c', 'Joiner')]:
+            data = bytes.fromhex('020106 08ff05e1'+role+'00000000')
+            self.assertEqual(advertisement(data), {'candidate': name})
+            with self.assertRaises(ValueError):
+                advertisement(data[:-1])
+        self.assertIsNone(advertisement(bytes.fromhex('030908ff00'))['candidate'])
+
+    def test_synthetic_capture(self):
+        from tools.human import boot_capture
+        pairs = [(bytes.fromhex('02000f07000904') + bytes([0, i, 0, 1, 0]),
+                  bytes(5) + bytes([9, 4]) + bytes(260)) for i in range(32)]
+        self.assertEqual(boot_capture(pairs), boot(bytes(8192)))
+        for bad in (pairs[1:], pairs[::-1], [pairs[1]] + pairs[1:],
+                    [(pairs[0][0], bytes(267))] + pairs[1:]):
+            with self.assertRaises(ValueError):
+                boot_capture(bad)

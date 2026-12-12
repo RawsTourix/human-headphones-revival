@@ -9,6 +9,42 @@ HEADER = Struct('>HBH')
 BOOT_SHA = '9f069ec8afdbe122b8e13704afc0f44e69abccdd71ab3c4be1446e8c00aec736'
 
 
+def advertisement(data):
+    """Recognize only the unambiguous five-byte form, without displaying the ID."""
+    offset = 0
+    while offset < len(data):
+        length = data[offset]
+        if not length:
+            break
+        end = offset + 1 + length
+        if end > len(data):
+            raise ValueError('truncated AD structure')
+        if length == 8 and data[offset+1:offset+4] == bytes.fromhex('ff05e1'):
+            role = {0x52: 'Creator', 0x4c: 'Joiner'}.get(data[offset+4])
+            if role:
+                return dict(candidate=role)
+        offset = end
+    return dict(candidate=None)
+
+
+def boot_capture(pairs):
+    """Validate 32 ordered, already correlated ACL request/response pairs."""
+    if len(pairs) != 32:
+        raise ValueError('expected 32 pairs')
+    blocks = []
+    group = None
+    for i, (req, resp) in enumerate(pairs):
+        if (len(req) != 12 or req[:6] != bytes.fromhex('02000f070009')
+                or req[6] not in (4, 5) or group not in (None, req[6])
+                or int.from_bytes(req[7:10], 'big') != i * 256
+                or req[10:] != b'\x01\x00' or len(resp) != 267
+                or resp[5:7] != req[5:7] or resp[7] != 0):
+            raise ValueError(f'inconsistent pair {i}')
+        group = req[6]
+        blocks.append(resp[11:])
+    return boot(b''.join(blocks))
+
+
 def battery(p):
     if len(p) == 2:
         return list(p)
@@ -87,10 +123,15 @@ def boot(data):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('kind', choices=['request', 'event', 'response', 'xsam', 'bins', 'boot'])
-    parser.add_argument('value', help='hex frame, or path for bins/boot')
+    parser.add_argument('kind', choices=['ad', 'capture', 'request', 'event', 'response', 'xsam', 'bins', 'boot'])
+    parser.add_argument('value', help='hex frame, or path for bins/boot/capture')
     args = parser.parse_args()
-    if args.kind in ('bins', 'boot'):
+    if args.kind == 'ad':
+        result = advertisement(bytes.fromhex(args.value))
+    elif args.kind == 'capture':
+        pairs = json.loads(Path(args.value).read_text())
+        result = boot_capture([(bytes.fromhex(q), bytes.fromhex(r)) for q, r in pairs])
+    elif args.kind in ('bins', 'boot'):
         result = (bins if args.kind == 'bins' else boot)(Path(args.value).read_bytes())
     else:
         result = decode(bytes.fromhex(args.value), args.kind)
