@@ -42,3 +42,17 @@
 
 ## Незакрытые источники
 Точный AB1528 datasheet и SDK; оригинальный IPA и полные OTA, исходные материалы бывших инженеров; точные ссылки на обзоры и исторические новости. Проверять существование и лицензию открытых репозиториев до использования кода. Не считать отсутствие результатов поиска доказательством отсутствия материалов.
+
+## Этап II · проверено 12.12.2026
+
+| ID | Источник | Применимость |
+|---|---|---|
+| S34 | [TSC80251 Programmer Guide](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/UserGuides/doc3a51f9adc8919.pdf) | Rev. E, стр. PDF 109–112, ECALL/ERET, Source и Binary. Руководство ISA, не карта SoC |
+| S35 | [Ghidra 8051/80251](https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors/8051/data/languages), [pypcode](https://github.com/angr/pypcode) | 80251:BE:24:default, srcMode. В просмотренном upstream 80251.sinc blob 97662df206bd9068e1e271b2cbe8e21b663580cd использует Dis24 для MOV с DR. Эксперимент выполнен с пакетными описаниями pypcode |
+| S36 | [DXX 1701](https://fccid.io/2ARJG-1701/Test-Report/DXX-Report-Revised-4232748), [DXX 1702](https://fccid.io/2ARJG-1702/Test-Report/DXX-Test-Report-Revised-4232957) | Карточки FCC, TR 317406 NFMI v1.4, 10.5 MHz. Хеши в индексе совпадают. PDF с ноутбука не получены |
+| S37 | [Renode time framework](https://renode.readthedocs.io/en/latest/advanced/time_framework.html) | Виртуальные часы и синхронизация, кандидат |
+| S38 | [Bumble Android](https://google.github.io/bumble/platforms/android.html), [Rootcanal](https://source.android.com/reference/sts/com/android/sts/common/RootcanalUtils) | Будущий Android/HCI стенд, не испытан с Human |
+| S39 | [SciPy signal](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfilt.html) | SOS, перенос состояния. Эксперимент SciPy 1.17.0 |
+| S40 | [Android View](https://developer.android.com/reference/android/view/View#GONE) | GONE=8, интерпретация поля видимости |
+
+S04/S05 — повторно проверены метаданные 4232803 и 4232992, 3 и 5 страниц. S08, S17, S32, S34 — PDF сохранены локально с контрольными суммами. S10/S33 — прямая загрузка PDF вернула HTTP 403. S27 — повторно проверены IMG_2960 и IMG_2961, IMG_2962/2963 показывают карточку AirohaHeadset. Не публиковать исходные фото и листинги.
