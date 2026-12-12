@@ -32,3 +32,21 @@ Music target is ANC-off music-only through same plant, not original PCM. Evaluat
 ## Proposed gate before measured tests
 
 Synthetic tests pass with documented tolerances (initial float64 deterministic convolution absolute tolerance 1e-10 for normalized toy cases; scale-aware tolerances for physical units); no NaN/Inf or undisclosed clipping, causal prefix invariance, state continuity. Measured-controller candidates must satisfy predefined robust stability and maximum amplification/output constraints over a declared uncertainty set, assessed in simulation and reported even when failed. Initial design objective: attenuate 60–500 Hz without severe enhancement elsewhere; numeric acceptance bounds set after plant characterization and before fitting, not inferred from commercial devices. Any clipping or unstable episode is a failed nominal trial. Fault paths must bound output and disable adaptation; actual physical safety requires separate fixture, calibrated SPL and recovery/authorization gates. No headphone hardware use in this stage.
+
+## Выполненный синтетический контроль · 2026-12-12
+
+CONFIRMED (offline toy model only). Код 96bc548b57dab83c6fbfb874074e590e7099131d; Python 3.11.9, NumPy 2.1.3. 12/12 локальных unit tests PASS (5,600 s); T00–T03 частично покрыты, T07 music-only на идеально известном тракте и проверка клиппинга, T05/T06 только скалярный номинальный feedback и hybrid. T04 и измеренная акустика остаются TODO. Не считать весь протокол завершённым.
+
+Toy plant: два независимых равномерных источника seed 1528, 12000 samples at 44100 Hz; 12 FIR taps, exact known model, feedback gain 0.15 where enabled, FxLMS mu 0.5, FxNLMS/hybrid mu 0.06. Evaluation and error paths deliberately identical. Evaluate last 6000 samples; baseline mean-square 0.00931307694, numerical floor 1e-20.
+
+| Mode | Attenuation dB | Residual power | Peak command | Clips |
+|---|---:|---:|---:|---:|
+| Off | 0.00 | 9.3131e-3 | 0 | 0 |
+| FxLMS | >=179.69 (numerical floor) | 2.894e-26 | 0.28583 | 0 |
+| FxNLMS | 143.52 | 4.142e-17 | 0.28583 | 0 |
+| Constant feedback | -0.076 | 9.4780e-3 | 0.03675 | 0 |
+| Hybrid | 126.35 | 2.157e-15 | 0.28583 | 0 |
+
+The artificial primary path is exactly representable by a short causal inverse; the numbers are **only a numerical correctness check**, not acoustic attenuation, not a ranking of algorithms and not evidence of Human support. Constant feedback slightly increases broadband toy noise; it has not been optimized. Feedback model poles are checked for the assumed scalar loop only. Exact music-only compensation with known paths is a sanity test, not evidence of music preservation with real model mismatch. No audio files, real microphones, measured SOFA, robust SOS design or stereo coupling exercised.
+
+Run: see [bench README](../../research/anc-bench/README.md). Local report SHA-256 and provenance in research log. Root regression suite not rerun; existing code untouched.
