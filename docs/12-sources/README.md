@@ -100,3 +100,12 @@ S04/S05 — повторно проверены метаданные 4232803 и 
 | S63 | [FSD50K](https://fsannotator.upf.edu/fsd/release/FSD50K/) | REPORTED dataset 51,197 clips; candidate, per-clip license check; not acquired |
 
 S48 update: official preprocessed ZIP acquired and registered, 109 members, CRC verified, four representative ITA structs read via SciPy. See [external benchmarks](../07-dsp-and-anc/external-benchmarks.md) for hash, version discrepancy and conversion TODO. S41 update: four selected SOFA files confirmed byte-identical to official Zenodo V3 in PR #8. Historical source entries above retained.
+
+## Hardware comparison (not Human identification)
+
+| ID | Source | Status |
+|---|---|---|
+| S64 | [Cirrus CS47L90 product](https://www.cirrus.com/products/cs47l90), [2016 announcement](https://investor.cirrus.com/news-and-events/investor-news/news-details/2016/Cirrus-Logics-New-Low-Power-Smart-Codec-Provides-Hi-Fi-Stereo-Listening-Experience-in-Mobile-Applications/default.aspx), [2016 product bulletin mirror](https://www.alldatasheet.com/html-pdf/1026262/CIRRUS/CS47L90/509/2/CS47L90.html) | REPORTED programmable DSP and ANC in contemporary codec; not identified in Human |
+| S65 | [Airoha AB1562](https://www.airoha.com/products/p/VIqdFSQFjSivD2iX), [AB1585](https://www.airoha.com/products/p/UATZlIz8hZq3TDky) | CONFIRMED manufacturer product descriptions, later integrated ANC; not AB1528 specifications |
+
+Exact AB1528 datasheet not found in current search. Do not infer ISA/MIPS/ANC from adjacent models.

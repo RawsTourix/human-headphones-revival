@@ -51,3 +51,7 @@ Separate plant selection, controller design, and evaluation. Primary objective i
 4. Generalize to Hearpiece with explicit timing approximations and independent noise scenes; consider new over-ear paths. Only then optimize for hardware Human after acceptance.
 
 No physical I/O, no new ANC result this turn. Source/measurement review and PANDAR import only.
+
+## Hardware-first amendment
+
+See [hardware compatibility gate](hardware-compatibility.md). Prioritize compact fixed SOS and existing factory routes; H∞ and neural methods may be offline design tools. Do not require GFANC inference, long FIR or custom DSP execution on AB1528 until verified. PANDAR reproduction remains a methodological baseline; actual target budgets must govern candidate selection from the start.
