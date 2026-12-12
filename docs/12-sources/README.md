@@ -114,3 +114,16 @@ S36 дополнительно проверен по стр. 19, 21–22. PDF п
 ## S29 и S34 · повторная проверка
 
 [Метод и ограничения](../06-firmware/boot251-reconstruction.md). S34 Rev. E, локальный PDF SHA-256 70711f177d6387aa8889d0a28c5d0e459f793dd0bfdf7daaf1b1c23e573974ad. pypdf 5.5.0, PDF 23–25, 29, 34, 51, 145–150. Использованы обозначения регистров, порядок байтов и поля MOV.
+
+## SPI NOR · 2026-12-12
+
+| ID | Источник | Применимость |
+|---|---|---|
+| S83 | [spiflash Macronix](https://spiflash.readthedocs.io/en/latest/vendors/macronix.html), [общий индекс](https://spiflash.readthedocs.io/en/latest/chips/index.html), [MX25R4035F](https://spiflash.readthedocs.io/en/latest/chips/c22813.html) | REPORTED каталожные ID и размеры, несколько моделей на ID |
+| S84 | [spiflash GigaDevice](https://spiflash.readthedocs.io/en/latest/vendors/gigadevice.html), общий индекс | REPORTED C840*, C860* |
+| S85 | [spiflash GigaDevice](https://spiflash.readthedocs.io/en/latest/vendors/gigadevice.html) | REPORTED 514013/514014, единственный upstream Dediprog; происхождение производителя неизвестно |
+| S86 | [FM25Q08A](https://spiflash.readthedocs.io/en/latest/chips/a14014.html) | REPORTED A14014, 1 MiB |
+| S87 | [spiflash Winbond](https://spiflash.readthedocs.io/en/latest/vendors/winbond.html) | REPORTED EF5013/EF5014 |
+| S88 | [flashrom flashchips.h](https://github.com/flashrom/flashrom/blob/main/include/flashchips.h) | CONFIRMED определения WINBOND_NEX_W25Q40BW/W25Q80BW; не независимость от spiflash, который агрегирует flashrom |
+
+HTML-каталоги и определения просмотрены 2026-12-12. Не утверждается проверка всех первичных даташитов или сохранение локальных копий. [Матрица](../06-firmware/flash-architecture.md).
