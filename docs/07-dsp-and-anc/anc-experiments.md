@@ -1,0 +1,34 @@
+# ANC Research Bench — verification protocol
+
+2026-12-12. Planned experiments (TODO); none executed. All offline, no sound output on physical device. Configuration and thresholds are research choices, not Human specifications.
+
+## Reproducibility
+
+Use fixed seeds, versions, SHA-256 of private inputs, source/repetition/azimuth, channel map, path preprocessing and latency, sample rate, units and source/music gains. Record exact time range, initial controller state, coefficients, applied actuator output, estimated and true paths separately, saturation/fault logs, wall-clock and operation counts. Archive run manifests and WAV/plots privately. Publish only own code and aggregate numerical results after rights review. Same scene, gains and path for ANC-off and compared modes. No per-mode normalization; optional listening exports with same safe gain, not measurements. No live playback.
+
+## Test sequence
+
+| ID | Test | Required result / measurement |
+|---|---|---|
+| T00 | Synthetic impulse, known sign/delay and convolution | Correct index, polarity, units; no future dependence (prefix invariance); identical streaming states across blocks |
+| T01 | Noise and music-only, ANC disabled | Exact linear superposition within floating tolerance; zero controller output; baseline paths retained |
+| T02 | FxLMS simple plant | Gradient agrees with finite differences for frozen weights; converges on known causal cancellable case without faults |
+| T03 | FxNLMS with two references | Compare single/multi reference; amplitude changes, duplicate/correlated refs, silent refs, model error; bounded outputs |
+| T04 | SOFA validation | Read axes, channel names, revision, common delay, units, polarity; compare both insertions, secondary leakage and eardrum vs error paths; unresolved timing blocks controller fit |
+| T05 | Feedback-only | Optimize candidate, verify closed-loop internal stability across modeled uncertainty; compare eardrum/error residual and outside-band amplification |
+| T06 | Hybrid | Match effective secondary path, verify stability and adaptation under leakage; compare all baselines with same source |
+| T07 | Music-only and noise+music | Matched music-only reference, quantify distortion and output headroom, no adaptation runaway |
+| T08 | Robustness | Held-out insertion, unseen azimuths/scenes, drift/step in noise, added latency, reference dropout, gain/phase mismatch, clipping/faults |
+| T09 | Performance | Runtime, RAM, MACs/sample and state bytes; not evidence of AB1528 suitability |
+
+Start with 44.1 kHz, one ear then both, 128/256 FIR taps per reference, sweep mu, regularization and delay only after synthetic validation. At 44.1 kHz sample interval ~22.68 µs; FIR history length is not processing latency. Proposed deterministic seeds and parameter grids live in configs. For 30-s files split by disjoint time segment and noise scene; don't report tuned segments as validation. Fit on insertion 1, hold insertion 2 for validation; if adjusted on 2 obtain new held-out data. Use directional sources then explicitly approximate multi-source scenes; raw DEMAND arrays for correlation/coherence tests separately. PANDAR [S48] optional independent measured plant, not downloaded in this session. SimInTech optional independent simplified SISO validation.
+
+## Metrics
+
+For identical disturbance and plant, residual noise attenuation A=10 log10(P_off/P_on) in dB, positive means attenuation. Use Welch PSD with same windows/segments, integrated band power (not averaging dB bins), report L/R error and eardrum separately. Near-zero denominators use declared numerical floor and mark invalid comparisons. Report 60–100, 100–250, 250–500, 500–1000, 1000–2000 Hz and above-band enhancement; <60 Hz exploratory only due to HRIR extrapolation. Report transient and settled intervals separately, convergence curve, coefficient norm, actuator RMS/peak, clipping count, maximum sensitivity, margins and poles as appropriate. Include uncertainty across directions, fit and scenes; aggregate with median/worst case and individual runs.
+
+Music target is ANC-off music-only through same plant, not original PCM. Evaluate music-only on/off residual and matched counterfactual mixed runs; nonlinear/adaptive behavior can make decomposition non-additive, so label estimates and do not claim perfect music isolation. Use full waveform error, band gains, coherence; no subjective sound quality metric without listening validation. No fabricated dB curves.
+
+## Proposed gate before measured tests
+
+Synthetic tests pass with documented tolerances (initial float64 deterministic convolution absolute tolerance 1e-10 for normalized toy cases; scale-aware tolerances for physical units); no NaN/Inf or undisclosed clipping, causal prefix invariance, state continuity. Measured-controller candidates must satisfy predefined robust stability and maximum amplification/output constraints over a declared uncertainty set, assessed in simulation and reported even when failed. Initial design objective: attenuate 60–500 Hz without severe enhancement elsewhere; numeric acceptance bounds set after plant characterization and before fitting, not inferred from commercial devices. Any clipping or unstable episode is a failed nominal trial. Fault paths must bound output and disable adaptation; actual physical safety requires separate fixture, calibrated SPL and recovery/authorization gates. No headphone hardware use in this stage.

@@ -66,3 +66,17 @@ S04/S05 — повторно проверены метаданные 4232803 и 
 | S43 | [ETSI ES 202 396-1 — Binaural Signals](https://docbox.etsi.org/Reference/STQ/ES%20202%20396-1/Binaural_Signals/) | CONFIRMED: три 30-секундных WAV и текст лицензии CC BY 4.0 сохранены, WAV полностью прочитаны; контрольные суммы издателя не проверены. |
 
 Локальный реестр содержит SHA-256 и пути артефактов. Сами данные и музыкальный файл не публикуются. Ссылки на алгоритмы и референсные MEMS-компоненты будут зарегистрированы отдельно после повторной технической проверки.
+
+## ANC Research Bench · источники, проверка 2026-12-12
+
+| ID | Источник | Применимость |
+|---|---|---|
+| S44 | [Patel & Cheer, 2022, A hybrid multi-reference subband control strategy for active noise control headphones](https://doi.org/10.1016/j.apacoust.2022.108932) | REPORTED: аннотация издателя подтверждает направление hybrid multi-reference; не эквивалент нашей FxNLMS реализации, численный результат не перенесён |
+| S45 | [An optimization framework for designing robust cascade biquad feedback controllers on active noise cancellation headphones](https://www.sciencedirect.com/science/article/pii/S0003682X21001742) | REPORTED: описание метода оптимизации SOS; не выполнено воспроизведение |
+| S46 | [Feedback Controller Optimization for Active Noise Control Headphones Considering Frequency Response Mismatch between Microphone and Human Ear](https://www.mdpi.com/2076-3417/12/3/977) | REPORTED: обоснование отдельной оценки у уха и error mic |
+| S47 | [Ohlenbusch et al., 2024 — transfer function measurements](https://zenodo.org/records/11196867), [paper](https://doi.org/10.1109/ICASSP48485.2024.10447066) | CONFIRMED: описание Zenodo и наличие generate_indiv_noise_dataset.py; 18 участников, 8 направлений, 44.1 kHz, closed-vent Hearpiece, по одному concha/in-ear на сторону. Скрипт и данные не скачаны; не совпадают с имеющимися профилями DV0001 |
+| S48 | [RWTH Aachen PANDAR](https://www.iks.rwth-aachen.de/forschung/tools-downloads/databases/paths-for-active-noise-cancellation-development-and-research/) | REPORTED: первичные, вторичные и feedback paths Bose QC20 без штатной электроники; независимый будущий тест |
+| S49 | [Infineon IM69D130 datasheet](https://www.infineon.com/assets/row/public/documents/30/49/infineon-im69d130-datasheet-en.pdf), [product page](https://www.infineon.com/part/IM69D130) | CONFIRMED: v1.0 2017-12-19, страницы 4–5, графики и Table 1 визуально проверены; компонент Human не идентифицирован |
+| S50 | [Knowles SPH1642HT5H-1 Rev B](https://www.knowles.com/docs/default-source/model-downloads/sph1642ht5h-1-rev-b.pdf), [DigiKey](https://www.digikey.co.uk/en/products/detail/syntiant/SPH1642HT5H-1/5805540) | REPORTED: индекс datasheet и карточка; PDF не открылся, фазу и LF cutoff не считать подтверждёнными |
+
+Код третьих лиц не импортирован. Источники не заменяют собственные испытания. Числа эффективности из работ не являются результатами стенда.
