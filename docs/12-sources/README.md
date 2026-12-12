@@ -96,3 +96,17 @@ S71 URL: https://www.geekwire.com/2019/seattle-startup-human-looks-stand-distinc
 ## Дополнительный журнал источников HI-*
 
 [Hardware Intelligence](../02-hardware/hardware-intelligence.md) сохраняет идентификаторы HI-01–04 из отдельного исследования Dot: Maestro, дубликаты снимка, FCC grants/RFx, патент, портфолио и поиск доноров. Исходная ветка и commit зафиксированы в заголовке. HI-* не переименовывать в S44–65 (заняты ANC). В текущем переносе повторно прочитан исходный GitHub документ; внешние источники не переоткрывались. [Сводная передача](../02-hardware/hardware-handoff.md).
+
+## Плата, радиотесты и UX · проверено 2026-12-12
+
+| ID | Первичный материал | Охват |
+|---|---|---|
+| S76 | [Human WO2019126402A1](https://patents.google.com/patent/WO2019126402A1/en) | §§0081–93, рис. 3–5, проектный вариант |
+| S77 | [TR 317406 FHSS TX A](https://fccid.io/m/91f6c2bd97f4c1fe64370376bcca85c020294ab5e812c3fce64722df29982036.pdf) | 1701, §5.1.5 с. 19 |
+| S78 | [TR 317406 FHSS TX B](https://fccid.io/m/3deb0b6909f35f6f8df6de714c9d7e2b4e00e91c1ebd2e756f1cb04d61adcea0.pdf) | 1702, §5.1.5 с. 18 |
+| S79 | [TR 317406 DTS TX A](https://fccid.io/m/ee8311eca928e51685fca21ec4087e414e5b3c72c90770a4e2803e6af89cdf99.pdf) | 1701, §5.1.3 с. 13–14 |
+| S80 | [TR 317406 DTS TX B](https://fccid.io/m/3c8026fb97cc3b21d809c4b7381d8c0101a13f3fca6e32ee8fae2166883a7faf.pdf) | 1702, §5.1.3 с. 13–14 |
+| S81 | [Схема 7.24 GA Connection Flow](https://uploads-ssl.webflow.com/5d65e742b072648593c31d12/5deab237cad2176eeecc0f79_7.24%20GA%20Connection%20Flow_NoBG_BlackText.png) | S03, Faster boot up, проект состояний, не версия ПО |
+| S82 | [Описание EV → DV → MP](https://www.coroflot.com/adamjossem/profile) | REPORTED, промышленный дизайн, взаимодействие с Terrazign и Stratos PD, не доказательство поставки электроники |
+
+S36 дополнительно проверен по стр. 19, 21–22. PDF просмотрены онлайн. Строки хешей в URL не считались локальными SHA. Макеты Blend перечислены в [аппаратном разделе](../02-hardware/README.md).
