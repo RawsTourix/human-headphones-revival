@@ -92,3 +92,7 @@ S36: [полный NFMI report](https://fccid.io/m/58a108c9247edccd4165256f5c964
 | S75 | [Maestro engineer case study](https://www.faisalalshaker.com/human-headphones) | REPORTED firsthand engineer: hook subsystem components |
 
 S71 URL: https://www.geekwire.com/2019/seattle-startup-human-looks-stand-distinctive-399-ear-wireless-headphones/ . Новые PDF прочитаны через web; локально не скачаны.
+
+## Дополнительный журнал источников HI-*
+
+[Hardware Intelligence](../02-hardware/hardware-intelligence.md) сохраняет идентификаторы HI-01–04 из отдельного исследования Dot: Maestro, дубликаты снимка, FCC grants/RFx, патент, портфолио и поиск доноров. Исходная ветка и commit зафиксированы в заголовке. HI-* не переименовывать в S44–65 (заняты ANC). В текущем переносе повторно прочитан исходный GitHub документ; внешние источники не переоткрывались. [Сводная передача](../02-hardware/hardware-handoff.md).
