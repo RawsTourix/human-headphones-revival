@@ -80,3 +80,32 @@ S04/S05 — повторно проверены метаданные 4232803 и 
 | S50 | [Knowles SPH1642HT5H-1 Rev B](https://www.knowles.com/docs/default-source/model-downloads/sph1642ht5h-1-rev-b.pdf), [DigiKey](https://www.digikey.co.uk/en/products/detail/syntiant/SPH1642HT5H-1/5805540) | REPORTED: индекс datasheet и карточка; PDF не открылся, фазу и LF cutoff не считать подтверждёнными |
 
 Код третьих лиц не импортирован. Источники не заменяют собственные испытания. Числа эффективности из работ не являются результатами стенда.
+
+## Внешние эталоны ANC · 2026-12-12
+
+| ID | Источник | Статус |
+|---|---|---|
+| S51 | [Liebich et al., EUSIPCO 2016](https://www.eurasip.org/Proceedings/Eusipco/Eusipco2016/papers/1570251613.pdf) | REPORTED: полный текст, графики 6–7 проверены; 10 dB 70–325 Hz, ограничения устойчивости |
+| S52 | [Cascade biquad feedforward, multi-direction](https://www.sciencedirect.com/science/article/pii/S0003682X21005247) | REPORTED abstract |
+| S53 | [Data-driven uncertainty modeling, 2025](https://arxiv.org/abs/2509.15864) | REPORTED preprint abstract |
+| S54 | [GFANC transferability and implementation](https://www.sciencedirect.com/science/article/pii/S0888327025009082) | REPORTED indexed abstract, full page access failed |
+| S55 | [RL-SFANC 2026](https://doi.org/10.1016/j.sigpro.2026.110695), [repo](https://github.com/Luo-Zhengding/RL-SFANC-Headphone) | REPORTED; backend missing |
+| S56 | [IEC 60268-24:2023](https://webstore.iec.ch/en/publication/67683) | CONFIRMED scope; full standard not obtained |
+| S57 | [ANC headphones mobile hearing screening, 2026](https://doi.org/10.1016/j.heares.2026.109569) | REPORTED abstract, up to 20 dB in tested conditions |
+| S58 | [Multirate feedforward headset design](https://pubmed.ncbi.nlm.nih.gov/29604695/) | REPORTED abstract, conversion latency |
+| S59 | [ANC practical primer/code](https://github.com/sholokhovalexey/active-noise-control) | CONFIRMED files listed via GitHub API, not executed, license field null |
+| S60 | [Unsupervised-GFANC](https://github.com/Luo-Zhengding/Unsupervised-GFANC) | CONFIRMED notebook/MAT/PTH/WAV files listed; not executed, license field null |
+| S61 | [GFANC-Headphone](https://github.com/Luo-Zhengding/GFANC-Headphone) | CONFIRMED listed notebooks/WAV; no turnkey PXI implementation, license field null |
+| S62 | [Multichannel FxLMS Python](https://github.com/ShiDongyuan/Multichannel_FxLMS_python_code) | CONFIRMED source and MAT files listed; not executed, license field null |
+| S63 | [FSD50K](https://fsannotator.upf.edu/fsd/release/FSD50K/) | REPORTED dataset 51,197 clips; candidate, per-clip license check; not acquired |
+
+S48 update: official preprocessed ZIP acquired and registered, 109 members, CRC verified, four representative ITA structs read via SciPy. See [external benchmarks](../07-dsp-and-anc/external-benchmarks.md) for hash, version discrepancy and conversion TODO. S41 update: four selected SOFA files confirmed byte-identical to official Zenodo V3 in PR #8. Historical source entries above retained.
+
+## Hardware comparison (not Human identification)
+
+| ID | Source | Status |
+|---|---|---|
+| S64 | [Cirrus CS47L90 product](https://www.cirrus.com/products/cs47l90), [2016 announcement](https://investor.cirrus.com/news-and-events/investor-news/news-details/2016/Cirrus-Logics-New-Low-Power-Smart-Codec-Provides-Hi-Fi-Stereo-Listening-Experience-in-Mobile-Applications/default.aspx), [2016 product bulletin mirror](https://www.alldatasheet.com/html-pdf/1026262/CIRRUS/CS47L90/509/2/CS47L90.html) | REPORTED programmable DSP and ANC in contemporary codec; not identified in Human |
+| S65 | [Airoha AB1562](https://www.airoha.com/products/p/VIqdFSQFjSivD2iX), [AB1585](https://www.airoha.com/products/p/UATZlIz8hZq3TDky) | CONFIRMED manufacturer product descriptions, later integrated ANC; not AB1528 specifications |
+
+Exact AB1528 datasheet not found in current search. Do not infer ISA/MIPS/ANC from adjacent models.
