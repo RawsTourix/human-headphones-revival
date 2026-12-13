@@ -170,3 +170,16 @@ S36 дополнительно проверен по стр. 19, 21–22. PDF п
 | S88 | [flashrom flashchips.h](https://github.com/flashrom/flashrom/blob/main/include/flashchips.h) | CONFIRMED определения WINBOND_NEX_W25Q40BW/W25Q80BW; не независимость от spiflash, который агрегирует flashrom |
 
 HTML-каталоги и определения просмотрены 2026-12-12. Не утверждается проверка всех первичных даташитов или сохранение локальных копий. [Матрица](../06-firmware/flash-architecture.md).
+
+## Этап III · 2026-12-13
+
+Исходники Linux v6.12 — сравнительная архитектура, не код Human. SHA-256 локальных копий после повторного чтения.
+
+| ID | Источник | Байт | SHA-256 |
+|---|---|---:|---|
+| S89 | [cs47l85.c](https://raw.githubusercontent.com/torvalds/linux/v6.12/sound/soc/codecs/cs47l85.c), 464–475 | 99661 | a5f1b172ba0fcd6056bea4d3652d49fd0222f6dc885dea87bc37e2768d736400 |
+| S90 | [cs47l90.c](https://raw.githubusercontent.com/torvalds/linux/v6.12/sound/soc/codecs/cs47l90.c), 382–389 | 97836 | 08cc4bb5906142569330add1ce2d4d20d5d769b8fdb4bab35da10e363200eb50 |
+| S91 | [Macronix AN0200 rev.1](https://www.macronix.com/Lists/ApplicationNote/Attachments/1892/AN0200V1_MGRT_MX25L25635E_25735E%20to%20MX25L25635F_25735F.pdf), с. 3. Другие модели SPI NOR | 477251 | 8210186a8d33ef7e7a93a2f142bab67a912fc78155d529a397e012082e57b295 |
+| S76 PDF | [WO2019126402A1](https://patentimages.storage.googleapis.com/2f/74/cd/7a952d1d799ad3/WO2019126402A1.pdf) | 8449447 | 11c79c7f5270d369706851ecb88f6f83809b1e752964028b9be5bafc44b02ab9 |
+
+Поиск по Human Headphones firmware .bins, AB152C Lab Test Tool, AB1528 SDK, GitHub и 蓝牙 固件 工具 не дал проверяемого полного образа, SDK, программы стенда или профиля DSP. Это предел этой выборки. Следующие источники — экспорт старой установки S29, сопоставление с подлинными пакетами и документацией конкретных ревизий памяти. Публичные объявления и файлы иных Airoha не принимались за совместимые.
