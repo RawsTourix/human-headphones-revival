@@ -11,7 +11,7 @@
 
 ## Навигация
 1. [История продукта](01-project-history/README.md)
-2. [Аппаратная часть](02-hardware/README.md)
+2. [Аппаратная часть](02-hardware/README.md) — [передача аппаратного исследования](02-hardware/hardware-handoff.md)
 3. [Airoha AB1528](03-airoha-ab1528/README.md)
 4. [Оригинальное приложение и AirohaHeadset](04-original-app/README.md)
 5. [Bluetooth и протоколы](05-bluetooth-protocol/README.md)

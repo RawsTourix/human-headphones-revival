@@ -57,16 +57,6 @@
 
 S04/S05 — повторно проверены метаданные 4232803 и 4232992, 3 и 5 страниц. S08, S17, S32, S34 — PDF сохранены локально с контрольными суммами. S10/S33 — прямая загрузка PDF вернула HTTP 403. S27 — повторно проверены IMG_2960 и IMG_2961, IMG_2962/2963 показывают карточку AirohaHeadset. Не публиковать исходные фото и листинги.
 
-## Акустические данные · 2026-12-12
-
-| ID | Источник | Применимость и статус |
-|---|---|---|
-| S41 | [The Hearpiece Database, Zenodo](https://zenodo.org/records/4280526), [SOFA mirror](https://sofacoustics.org/data/database/the%20hearpiece%20database/) | CONFIRMED: документация V3, стр. 1–3, и четыре локальных SOFA прочитаны; версия файлов зеркала относительно V3 ещё не сверена. CC BY-SA 4.0 по документации. |
-| S42 | [DEMAND, Zenodo](https://zenodo.org/records/1227121) | CONFIRMED: TMETRO_48k.zip и TBUS_48k.zip проверены по MD5, распакованы; по 16 каналов. Не геометрия Human или Hearpiece. |
-| S43 | [ETSI ES 202 396-1 — Binaural Signals](https://docbox.etsi.org/Reference/STQ/ES%20202%20396-1/Binaural_Signals/) | CONFIRMED: три 30-секундных WAV и текст лицензии CC BY 4.0 сохранены, WAV полностью прочитаны; контрольные суммы издателя не проверены. |
-
-Локальный реестр содержит SHA-256 и пути артефактов. Сами данные и музыкальный файл не публикуются. Ссылки на алгоритмы и референсные MEMS-компоненты будут зарегистрированы отдельно после повторной технической проверки.
-
 ## ANC Research Bench · источники, проверка 2026-12-12
 
 | ID | Источник | Применимость |
@@ -109,3 +99,74 @@ S48 update: official preprocessed ZIP acquired and registered, 109 members, CRC 
 | S65 | [Airoha AB1562](https://www.airoha.com/products/p/VIqdFSQFjSivD2iX), [AB1585](https://www.airoha.com/products/p/UATZlIz8hZq3TDky) | CONFIRMED manufacturer product descriptions, later integrated ANC; not AB1528 specifications |
 
 Exact AB1528 datasheet not found in current search. Do not infer ISA/MIPS/ANC from adjacent models.
+
+## Аппаратное уточнение · 2026-12-12
+
+| ID | Источник | Статус |
+|---|---|---|
+| S66 | [CS47L85 v4.2](https://statics.cirrus.com/pubs/proDatasheet/CS47L85_v4.2.pdf) | CONFIRMED public datasheet; локальная копия зарегистрирована; кандидат |
+| S67 | [CS47L90 F3](https://statics.cirrus.com/pubs/proDatasheet/CS47L90_F3.pdf) | CONFIRMED public datasheet; локальная копия зарегистрирована; кандидат |
+| S68 | [Linux Madera core driver](https://kernel.googlesource.com/pub/scm/linux/kernel/git/sunxi/linux/+/d84835b118ed8c14c21fa056ca54014b2eff068b/drivers/mfd/madera-core.c) | CONFIRMED silicon IDs; не протокол Human |
+| S69 | [Human Headphones design case study](https://www.zbln.co/human-headphones) | REPORTED voice activation/design; не BOM |
+| S70 | NXP NXH2280 / NXH2261 NFMI product families | REPORTED contemporaneous candidates; точный чип не установлен |
+| S71 | GeekWire, launch coverage Human Headphones, August 2019 | REPORTED six microphones; топология неизвестна |
+
+S04/S05: все 8 страниц внутренних фотографий просмотрены; прямой PDF на ноутбуке недоступен (403). Прямые ссылки и локальные SHA двух даташитов в [отчёте](../02-hardware/cirrus-identification.md). S66–S71 зарезервированы отдельно от S44–S65 в открытых ANC PR.
+
+## Акустические данные · 2026-12-12
+
+| ID | Источник | Применимость и статус |
+|---|---|---|
+| S41 | [The Hearpiece Database, Zenodo](https://zenodo.org/records/4280526), [SOFA mirror](https://sofacoustics.org/data/database/the%20hearpiece%20database/) | CONFIRMED: документация V3, стр. 1–3, и четыре локальных SOFA прочитаны; версия файлов зеркала относительно V3 ещё не сверена. CC BY-SA 4.0 по документации. |
+| S42 | [DEMAND, Zenodo](https://zenodo.org/records/1227121) | CONFIRMED: TMETRO_48k.zip и TBUS_48k.zip проверены по MD5, распакованы; по 16 каналов. Не геометрия Human или Hearpiece. |
+| S43 | [ETSI ES 202 396-1 — Binaural Signals](https://docbox.etsi.org/Reference/STQ/ES%20202%20396-1/Binaural_Signals/) | CONFIRMED: три 30-секундных WAV и текст лицензии CC BY 4.0 сохранены, WAV полностью прочитаны; контрольные суммы издателя не проверены. |
+
+Локальный реестр содержит SHA-256 и пути артефактов. Сами данные и музыкальный файл не публикуются. Ссылки на алгоритмы и референсные MEMS-компоненты будут зарегистрированы отдельно после повторной технической проверки.
+
+## Дополнение по аппаратуре
+
+S36: [полный NFMI report](https://fccid.io/m/58a108c9247edccd4165256f5c9644952b8f3b050b93619015b122a66c8b53cc.pdf), стр. 5–6 прочитаны и визуально проверены. Архитектура радио и названия инструментов подтверждены документом.
+
+| ID | Источник | Статус |
+|---|---|---|
+| S72 | [FCC confidentiality request, 1702](https://fccid.io/m/b86602ab4d9c949b54bc47a22d7ad5be204e5d74e84aca7504176b981709059c.pdf) | CONFIRMED: отмечены block diagrams, operational description, schematics; BOM не отмечена |
+| S73 | [Human official site](https://humanheadphones.com/) | REPORTED manufacturer specifications, section What's inside/Blend |
+| S74 | [Nonfiction design case](https://www.nonfiction.design/projects/human) | REPORTED project design partner: capacitive touch, Hall effect |
+| S75 | [Maestro engineer case study](https://www.faisalalshaker.com/human-headphones) | REPORTED firsthand engineer: hook subsystem components |
+
+S71 URL: https://www.geekwire.com/2019/seattle-startup-human-looks-stand-distinctive-399-ear-wireless-headphones/ . Новые PDF прочитаны через web; локально не скачаны.
+
+## Дополнительный журнал источников HI-*
+
+[Hardware Intelligence](../02-hardware/hardware-intelligence.md) сохраняет идентификаторы HI-01–04 из отдельного исследования Dot: Maestro, дубликаты снимка, FCC grants/RFx, патент, портфолио и поиск доноров. Исходная ветка и commit зафиксированы в заголовке. HI-* не переименовывать в S44–65 (заняты ANC). В текущем переносе повторно прочитан исходный GitHub документ; внешние источники не переоткрывались. [Сводная передача](../02-hardware/hardware-handoff.md).
+
+## Плата, радиотесты и UX · проверено 2026-12-12
+
+| ID | Первичный материал | Охват |
+|---|---|---|
+| S76 | [Human WO2019126402A1](https://patents.google.com/patent/WO2019126402A1/en) | §§0081–93, рис. 3–5, проектный вариант |
+| S77 | [TR 317406 FHSS TX A](https://fccid.io/m/91f6c2bd97f4c1fe64370376bcca85c020294ab5e812c3fce64722df29982036.pdf) | 1701, §5.1.5 с. 19 |
+| S78 | [TR 317406 FHSS TX B](https://fccid.io/m/3deb0b6909f35f6f8df6de714c9d7e2b4e00e91c1ebd2e756f1cb04d61adcea0.pdf) | 1702, §5.1.5 с. 18 |
+| S79 | [TR 317406 DTS TX A](https://fccid.io/m/ee8311eca928e51685fca21ec4087e414e5b3c72c90770a4e2803e6af89cdf99.pdf) | 1701, §5.1.3 с. 13–14 |
+| S80 | [TR 317406 DTS TX B](https://fccid.io/m/3c8026fb97cc3b21d809c4b7381d8c0101a13f3fca6e32ee8fae2166883a7faf.pdf) | 1702, §5.1.3 с. 13–14 |
+| S81 | [Схема 7.24 GA Connection Flow](https://uploads-ssl.webflow.com/5d65e742b072648593c31d12/5deab237cad2176eeecc0f79_7.24%20GA%20Connection%20Flow_NoBG_BlackText.png) | S03, Faster boot up, проект состояний, не версия ПО |
+| S82 | [Описание EV → DV → MP](https://www.coroflot.com/adamjossem/profile) | REPORTED, промышленный дизайн, взаимодействие с Terrazign и Stratos PD, не доказательство поставки электроники |
+
+S36 дополнительно проверен по стр. 19, 21–22. PDF просмотрены онлайн. Строки хешей в URL не считались локальными SHA. Макеты Blend перечислены в [аппаратном разделе](../02-hardware/README.md).
+
+## S29 и S34 · повторная проверка
+
+[Метод и ограничения](../06-firmware/boot251-reconstruction.md). S34 Rev. E, локальный PDF SHA-256 70711f177d6387aa8889d0a28c5d0e459f793dd0bfdf7daaf1b1c23e573974ad. pypdf 5.5.0, PDF 23–25, 29, 34, 51, 145–150. Использованы обозначения регистров, порядок байтов и поля MOV.
+
+## SPI NOR · 2026-12-12
+
+| ID | Источник | Применимость |
+|---|---|---|
+| S83 | [spiflash Macronix](https://spiflash.readthedocs.io/en/latest/vendors/macronix.html), [общий индекс](https://spiflash.readthedocs.io/en/latest/chips/index.html), [MX25R4035F](https://spiflash.readthedocs.io/en/latest/chips/c22813.html) | REPORTED каталожные ID и размеры, несколько моделей на ID |
+| S84 | [spiflash GigaDevice](https://spiflash.readthedocs.io/en/latest/vendors/gigadevice.html), общий индекс | REPORTED C840*, C860* |
+| S85 | [spiflash GigaDevice](https://spiflash.readthedocs.io/en/latest/vendors/gigadevice.html) | REPORTED 514013/514014, единственный upstream Dediprog; происхождение производителя неизвестно |
+| S86 | [FM25Q08A](https://spiflash.readthedocs.io/en/latest/chips/a14014.html) | REPORTED A14014, 1 MiB |
+| S87 | [spiflash Winbond](https://spiflash.readthedocs.io/en/latest/vendors/winbond.html) | REPORTED EF5013/EF5014 |
+| S88 | [flashrom flashchips.h](https://github.com/flashrom/flashrom/blob/main/include/flashchips.h) | CONFIRMED определения WINBOND_NEX_W25Q40BW/W25Q80BW; не независимость от spiflash, который агрегирует flashrom |
+
+HTML-каталоги и определения просмотрены 2026-12-12. Не утверждается проверка всех первичных даташитов или сохранение локальных копий. [Матрица](../06-firmware/flash-architecture.md).
