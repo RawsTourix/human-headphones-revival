@@ -36,3 +36,12 @@ python -m anc_bench.guard_demo --sofa-dir <private-sofa-dir> --inputs <private-i
 ```
 
 First command fits regularized real causal FIRs for flat source spectra, compares delay approximations and target-specific noncausal oracle. Second applies training-only guard penalty and validates fixed streaming against independent convolution using two recorded proxy sources. These are diagnostics, not an accepted controller. See docs/07-dsp-and-anc/causal-feasibility.md. No audio playback.
+
+## Noise-weighted synthesis and low-frequency diagnosis
+
+```powershell
+python -m anc_bench.spectral --sofa-dir <private-sofa-dir> --inputs <private-input-dir> --report <new-local-report.json>
+python -m anc_bench.low_frequency --sofa-dir <private-sofa-dir> --inputs <private-input-dir> --report <new-local-report.json>
+```
+
+The spectral module compares PSD-weighted FIR and previous baseline, with source CSD and causal fixed leakage recurrence checks. The low-frequency module computes training-only noncausal command-effort tradeoff. No accepted controller; see docs/07-dsp-and-anc/spectral-design.md.
