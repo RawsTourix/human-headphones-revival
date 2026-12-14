@@ -97,3 +97,7 @@ PR #5 объединён с main (65255124a7b8b2ad90ca971455c39cd02ee9893b). В 
 База ed185be. [Аудиомодель](../02-hardware/stage-iii.md), [семантика S29](../06-firmware/tail-paths.md), [план и анализ](../10-research-tools/fixture.md). Сверены SQLite ноутбука и DEX. 1212 проверок UI, 60 вариантов выбора, 2400 пар адресов, 19 парных проверок ID. Windows manifest/artifacts.csv дополнен S76 PDF, S89–91 и experiments/results/stage-iii-tail-audio-v1.json (2446 байт, SHA-256 01358fe81a0e80ef2b3f265be94de51b06a4e648d3153129480b8c397dfdacbc). Без физических действий.
 
 CPython 3.12.16, NumPy 2.3.5. python -m unittest discover -s tests — 32 успешно, 3 пропуска. С HH_PRIVATE (три APK, boot, листинги) 35/35. PYTHONPATH=research/anc-bench/src python -m unittest discover -s research/anc-bench/tests — 23/23. Частные срезы запускать отдельно по ссылкам выше.
+
+## 2026-12-14 · Получение экземпляра
+
+Владелец сообщил о покупке рабочей пары и предоставил шесть фотографий упаковки. [Первичная приёмка HHG10](../02-hardware/physical-intake-2026-12-14.md): P-20261214-01/02, маркировка, заявленные функции, первичные наблюдения Bluetooth и звука. Полная приёмка и аппаратная инвентаризация ещё не завершены. Частный ZIP проверен, ноутбук offline; публичный репозиторий не содержит фото и серийных номеров. Код и устройство не изменялись, тесты не запускались.
