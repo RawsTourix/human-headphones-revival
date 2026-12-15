@@ -236,3 +236,7 @@ S99 [WISCE 3](https://master-nq.webp2.cirrus.com/support/wisce), S100 [SciPy CSD
 **P-20261215-02** — сообщение владельца 15.12.2026 о двух опытах с магнитными проставками и сближением перевёрнутых чашек без совмещения заушников. REPORTED: переход в воспринимаемый Speaker Mode возможен без штатного механического соединения заушников; зазор/поле/режим инструментально не измерены. Не исключает Hall. [Отчёт](../02-hardware/physical-intake-2026-12-14.md).
 
 **P-20261215-03** — IMG_3044.jpeg, аннотированная фотография от владельца 15.12.2026: продолговатая внешняя решётка видна (CONFIRMED по фото), её назначение как акустического выхода Speaker Mode сообщено владельцем (REPORTED). Частный ZIP с проверенным SHA-256; [отчёт](../02-hardware/physical-intake-2026-12-14.md). Внутренняя конструкция не подтверждена.
+
+## BT-0 · 15.12.2026
+
+[Microsoft BluetoothLEScanningMode](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.advertisement.bluetoothlescanningmode), [параметры поиска](https://learn.microsoft.com/en-us/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_device_search_params), [флаги устройства](https://learn.microsoft.com/en-us/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_device_info_struct). Контракты API. Первичные частные журналы владельца хранятся локально.
