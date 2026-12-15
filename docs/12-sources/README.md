@@ -184,6 +184,22 @@ HTML-каталоги и определения просмотрены 2026-12-1
 
 Поиск по Human Headphones firmware .bins, AB152C Lab Test Tool, AB1528 SDK, GitHub и 蓝牙 固件 工具 не дал проверяемого полного образа, SDK, программы стенда или профиля DSP. Это предел этой выборки. Следующие источники — экспорт старой установки S29, сопоставление с подлинными пакетами и документацией конкретных ревизий памяти. Публичные объявления и файлы иных Airoha не принимались за совместимые.
 
+## Этап IV · 13.12.2026
+
+S92–96 Linux v6.12. S89–90 повторно сверены. S92–98 и [три результата](../10-research-tools/measurement-lab.md) проверены по длине и SHA-256 в локальном архиве.
+
+| ID | Источник | Байт | SHA-256 |
+|---|---|---:|---|
+| S92 | [wmfw.h](https://raw.githubusercontent.com/torvalds/linux/v6.12/include/linux/firmware/cirrus/wmfw.h) | 3555 | f84ca5aca9f96d52ffecfba5ebf90011b62a006304a9a954599f3c9207620a58 |
+| S93 | [cs_dsp.c](https://raw.githubusercontent.com/torvalds/linux/v6.12/drivers/firmware/cirrus/cs_dsp.c) | 99604 | 9581b91c128bbb2c2581c7a4471ca02f68608495b3acfd16dc64702f34258986 |
+| S94 | [wm_adsp.c](https://raw.githubusercontent.com/torvalds/linux/v6.12/sound/soc/codecs/wm_adsp.c) | 52922 | 0bbf1182b8749b0da7260a3ed7293f3e6aaa7ca1d799b4b0570c4f4140f1bf4c |
+| S95 | [registers.h](https://raw.githubusercontent.com/torvalds/linux/v6.12/include/linux/mfd/madera/registers.h) | 134969 | 020d99f153db9f6cc91644337481db93baa1d10f9614e4e01da9b44b7184f9c1 |
+| S96 | [madera.c](https://raw.githubusercontent.com/torvalds/linux/v6.12/sound/soc/codecs/madera.c) | 125118 | 58cbf3809c575ecbcc991d8ba380275e831c310a4d2d6c26cf858bb19b840b94 |
+| S97 | [MX25R3235F PM2159 v1.8](https://www.macronix.com/Lists/Datasheet/Attachments/8755/MX25R3235F%2C%20Wide%20Range%2C%2032Mb%2C%20v1.8.pdf), с. 30–33 | 1722982 | 9d77e457bf4f478044ad11ab429598cc18fb5475699b9aa496b26308d7d21c47 |
+| S98 | [GD25Q32C v2.5](https://smdua.in.ua/image/pdf/gd25q32c.pdf), с. 10–11, 17 | 1152986 | e8bcf2eeaa90e7a577290fde8257eaa8304b0f05275dfa174756af36c7980042 |
+
+S99 [WISCE 3](https://master-nq.webp2.cirrus.com/support/wisce), S100 [SciPy CSD](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.csd.html) — веб-справки. Поиск AB1528/AB152C SDK и ROM, Human 1702 Cirrus, WMFW и BIN, включая родственные Linux/Android драйверы, не дал подтверждённого образа Human, SDK, проекта WISCE, BOM или новой читаемой маркировки серийной платы. Проверка точных сигнатур в APK описана [отдельно](../07-dsp-and-anc/stage-iv.md).
+
 ## Физический экземпляр · 2026-12-14
 
 | ID | Источник | Статус |
