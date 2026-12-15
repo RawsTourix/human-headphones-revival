@@ -1,4 +1,4 @@
-"""Human Connect HC1.3. Strictly offline, JSONL from Observer or Lab."""
+"""Human Connect HC1.4.1. Strictly offline, JSONL from Observer or Lab."""
 import json
 import sys
 from pathlib import Path
@@ -46,23 +46,25 @@ def event(raw):
 
 def candidate(data):
     # Rebuild only one AD field for the legacy parser, never an air packet.
-    roles = set()
+    fields = set()
     for item in data.get("manufacturer", []):
-        b = bytes.fromhex(item["hex"])
-        if item["company"] == 0xE105 and len(b) == 5:
-            role = human.advertisement(b"\x08\xff\x05\xe1" + b)["candidate"]
-            if role:
-                roles.add(role)
+        company = item["company"]
+        if company in (0x05E1, 0xE105):
+            fields.add(company.to_bytes(2, "little") + bytes.fromhex(item["hex"]))
     for section in data.get("sections", []):
         if section["type"] == 255:
             b = bytes.fromhex(section["hex"])
-            if len(b) == 7:
-                role = human.advertisement(b"\x08\xff" + b)["candidate"]
-                if role:
-                    roles.add(role)
-    if len(roles) > 1:
-        raise ValueError("conflicting roles")
-    return next(iter(roles), None)
+            if b[:2] in (b"\x05\xe1", b"\xe1\x05"):
+                fields.add(b)
+    if len(fields) > 1:
+        raise ValueError("inconsistent projections")
+    if fields:
+        field = fields.pop()
+        if field.startswith(b"\xe1\x05") and not data.get("service"):
+            return None
+        if len(field) == 7:
+            return human.advertisement(b"\x08\xff" + field)["candidate"]
+    return None
 
 
 def replay(rows):
@@ -79,6 +81,8 @@ def replay(rows):
                             seq=info["seq"], pending=True, payload=body[10:])
             result.append([session, stamp, order, side, role, kind, info])
         return result
+    if rows[0].get("data", {}).get("version") in ("HC1.4", "HC1.4.1"):
+        return discovery(rows)
     reports = []
     previous = -1
     roles, addresses = set(), set()
@@ -108,6 +112,62 @@ def replay(rows):
                 reason=data["reason"] if stop else "incomplete",
                 count_matches=stop and data.get("reports") == len(reports),
                 identity="candidate" if reports else "unknown")
+
+
+def discovery(rows):
+    """Retain repeats. A session label never becomes a connection target."""
+    session = rows[0]["session"]
+    labels = {}
+    previous = -1
+    counts = dict(reports=0, responses=0)
+    status = stop = None
+    for i, row in enumerate(rows):
+        stamp, kind, d = row["t_ns"], row["kind"], row["data"]
+        if (not session or row["session"] != session or row["order"] != i
+                or type(stamp) is not int or stamp < max(previous, 0) or stop is not None):
+            raise ValueError("invalid discovery timeline")
+        previous = stamp
+        if kind == "start" and i == 0:
+            continue
+        if kind == "status" and status is None:
+            status = d["state"]
+            continue
+        if kind == "stop":
+            stop = d
+            continue
+        if kind != "sample" or type(d["response"]) is not bool:
+            raise ValueError("invalid sample")
+        counts["reports"] += 1
+        counts["responses"] += int(d["response"])
+        a = labels.setdefault(d["label"], dict(first=stamp, last=stamp, n=0, responses=0,
+            flags=[], roles=[], shapes=[], peak=None, response_rssi=[], gaps_ns=[], address_type=d["address_type"]))
+        if a["address_type"] != d["address_type"]:
+            raise ValueError("label collision")
+        if a["n"]:
+            a["gaps_ns"].append(stamp-a["last"])
+        if d["response"]:
+            a["response_rssi"].append(d["rssi"])
+        a["n"] += 1
+        a["last"] = stamp
+        a["responses"] += int(d["response"])
+        if d["rssi"] != -127:
+            a["peak"] = max(a["peak"] if a["peak"] is not None else -128, d["rssi"])
+        for flag in ("known", "named", "service", "vendor", "manufacturer", "sections"):
+            if d.get(flag) and flag not in a["flags"]:
+                a["flags"].append(flag)
+        try:
+            role = candidate(d)
+        except ValueError:
+            role = "conflict"
+        if role and role not in a["roles"]:
+            a["roles"].append(role)
+        shape = [d["response"], d["nameLength"], d["uuidCount"], d["shape"]]
+        if shape not in a["shapes"]:
+            a["shapes"].append(shape)
+    counts.update(labels=len(labels), callbacks=counts["reports"])
+    return dict(session=session, status=status, labels=labels, counts=counts,
+                reason=stop["reason"] if stop else "incomplete",
+                count_matches=bool(stop) and all(stop.get(k) == n for k, n in counts.items()))
 
 
 if __name__ == "__main__":

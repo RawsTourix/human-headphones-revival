@@ -1,5 +1,7 @@
 # Human Connect HC1.3 · BT-0 · 15 декабря 2026
 
+> Исторический результат. [Продолжение HC1.4.1](discovery.md) установило два BLE-кандидата и уточнило порядок байтов. Команда ниже обновлена для текущего Observer.
+
 ## Свидетельства и пределы
 
 CONFIRMED (Windows 10.0.26300, Qualcomm WCN685x 2.0.0.1051). В локальном снимке BluetoothFindFirstDevice с fIssueInquiry=false одна строка по имени владельца. Connected, remembered, authenticated ненулевые. PnP связывает с тем же Classic-адресом BTHENUM 110B (Audio Sink), 110C и 110E (AVRCP). Есть Hands-Free и аудиоконечные точки. Это локальные профили, активный кодек и профиль потока не измерялись. Среди отобранных узлов нет BTHLE. Имя из [приёмки](../02-hardware/physical-intake-2026-12-14.md) отличается от Quickstart, причина неизвестна.
@@ -24,10 +26,10 @@ $d="$env:windir\Microsoft.NET\Framework64\v4.0.30319"
 $m="$env:windir\System32\WinMetadata"
 & "$d\csc.exe" /nologo /out:"$private\Observer.exe" /r:System.Web.Extensions.dll /r:System.Runtime.dll /r:System.Runtime.InteropServices.WindowsRuntime.dll /r:System.Runtime.WindowsRuntime.dll /r:"$m\Windows.Foundation.winmd" /r:"$m\Windows.Devices.winmd" /r:"$m\Windows.Storage.winmd" tools\Observer.cs
 if ($LASTEXITCODE -ne 0) { throw "compile failed" }
-& "$private\Observer.exe" $private 45 $aliasName (git rev-parse HEAD) $initial
+& "$private\Observer.exe" $private 45 $aliasName (git rev-parse HEAD) $initial Passive
 ~~~
 
-Stop по Ctrl+C, ошибке, неоднозначности, 1000 записям или таймеру 1–60 с. При неожиданной реакции немедленно прервать, зафиксировать и не повторять. Только собственный watcher. Нет GATT, сопряжения, активного сканирования и переподключений. Не открывать системный поиск. Сохраняются кандидаты по строгой сигнатуре или имени вместе с Human service. Второй адрес либо конфликт роли останавливает окно. Совпадение не даёт права подключаться.
+В HC1.3 остановка по Ctrl+C, ошибке, неоднозначности, 1000 записям или таймеру 1–60 с. При неожиданной реакции немедленно прервать, зафиксировать и не повторять. Только собственный watcher. Нет GATT, сопряжения, активного сканирования и переподключений. Не открывать системный поиск. Сохраняются кандидаты по строгой сигнатуре или имени вместе с Human service. Второй адрес либо конфликт роли останавливает окно. Совпадение не даёт права подключаться.
 
 Офлайн Python 3.11.9, из корня `python -m tools.connect PRIVATE.jsonl` для Observer или [Lab](../13-research-strategy/human-lab-design.md). Порядок и ns внутри сеанса, UTC для корреляции. Вывод содержит приватные поля Lab. Разрыв без stop отмечается incomplete. Сервисные данные искать в sections типов 16/20/21 hex. При синтетическом добавлении E105 в WinRT ManufacturerData получено Count=1, DataSections и GetSectionsByType(255) пусты. Поэтому сохраняем обе коллекции независимо. Для human.advertisement реконструируется одно поле 08 FF 05 E1 + пять байт. 52/4C дают кандидатов Creator/Joiner, сторона неизвестна. Это представление API. Устройство могло рекламировать и другую форму.
 

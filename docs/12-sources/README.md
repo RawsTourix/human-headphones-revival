@@ -240,3 +240,7 @@ S99 [WISCE 3](https://master-nq.webp2.cirrus.com/support/wisce), S100 [SciPy CSD
 ## BT-0 · 15.12.2026
 
 [Microsoft BluetoothLEScanningMode](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.advertisement.bluetoothlescanningmode), [параметры поиска](https://learn.microsoft.com/en-us/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_device_search_params), [флаги устройства](https://learn.microsoft.com/en-us/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_device_info_struct). Контракты API. Первичные частные журналы владельца хранятся локально.
+
+### BT-0.5 · 15.12.2026
+
+[Microsoft, события WinRT](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.advertisement.bluetoothleadvertisementreceivedeventargs), [Bluetooth Core 6.0, LL 4.4.3.2](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-60/out/en/low-energy-controller/link-layer-specification.html), [Android ScanResult](https://developer.android.com/reference/android/bluetooth/le/ScanResult), [Java BigInteger.toByteArray](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html#toByteArray()). Сопоставлены с S28–S30 и закрытыми журналами наблюдения.
