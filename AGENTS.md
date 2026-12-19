@@ -19,3 +19,4 @@ The owner received a working HHG10 pair on 2026-12-14; see [physical intake](doc
 For the detailed scope, use the current research request and repository strategy; this file does not authorize starting a new investigation.
 
 BT-1C3 dock observation on 2026-12-19 ended after 138.971 s with CCCD restoration and no application commands. Its authorization is exhausted. Before any additional radio session, obtain separate owner approval; 0125 requires a reviewed, exact read-only allowlist and tests. No fake charger commands, reset, firmware changes or forced charge.
+The separately approved 2026-12-19 one-shot 0125 read completed successfully: exactly one request, response `012500000000` (OffCharger), CCCD restored, no retries. This authorization is exhausted. Do not repeat or send experimental charger/reset/set commands without separate review and approval. Prioritize non-invasive dock power/contact diagnostics; software root cause not established.
