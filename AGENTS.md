@@ -17,3 +17,5 @@ The owner received a working HHG10 pair on 2026-12-14; see [physical intake](doc
 - No hardware writes, undocumented command probing, external contact, spending or irreversible action without owner authorization and applicable safety gates. Before any firmware modification establish a demonstrated recovery route. First acoustic experiments are offline and on a fixture, never on a person's head.
 
 For the detailed scope, use the current research request and repository strategy; this file does not authorize starting a new investigation.
+
+BT-1C3 dock observation on 2026-12-19 ended after 138.971 s with CCCD restoration and no application commands. Its authorization is exhausted. Before any additional radio session, obtain separate owner approval; 0125 requires a reviewed, exact read-only allowlist and tests. No fake charger commands, reset, firmware changes or forced charge.
