@@ -19,7 +19,7 @@ def advertisement(data):
         end = offset + 1 + length
         if end > len(data):
             raise ValueError('truncated AD structure')
-        if length == 8 and data[offset+1:offset+4] == bytes.fromhex('ff05e1'):
+        if length == 8 and data[offset+1:offset+4] in (b'\xff\x05\xe1', b'\xff\xe1\x05'):
             role = {0x52: 'Creator', 0x4c: 'Joiner'}.get(data[offset+4])
             if role:
                 return dict(candidate=role)

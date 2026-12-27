@@ -236,3 +236,15 @@ S99 [WISCE 3](https://master-nq.webp2.cirrus.com/support/wisce), S100 [SciPy CSD
 **P-20261215-02** — сообщение владельца 15.12.2026 о двух опытах с магнитными проставками и сближением перевёрнутых чашек без совмещения заушников. REPORTED: переход в воспринимаемый Speaker Mode возможен без штатного механического соединения заушников; зазор/поле/режим инструментально не измерены. Не исключает Hall. [Отчёт](../02-hardware/physical-intake-2026-12-14.md).
 
 **P-20261215-03** — IMG_3044.jpeg, аннотированная фотография от владельца 15.12.2026: продолговатая внешняя решётка видна (CONFIRMED по фото), её назначение как акустического выхода Speaker Mode сообщено владельцем (REPORTED). Частный ZIP с проверенным SHA-256; [отчёт](../02-hardware/physical-intake-2026-12-14.md). Внутренняя конструкция не подтверждена.
+
+## BT-0 · 15.12.2026
+
+[Microsoft BluetoothLEScanningMode](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.advertisement.bluetoothlescanningmode), [параметры поиска](https://learn.microsoft.com/en-us/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_device_search_params), [флаги устройства](https://learn.microsoft.com/en-us/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_device_info_struct). Контракты API. Первичные частные журналы владельца хранятся локально.
+
+### BT-0.5 · 15.12.2026
+
+[Microsoft, события WinRT](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.advertisement.bluetoothleadvertisementreceivedeventargs), [Bluetooth Core 6.0, LL 4.4.3.2](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-60/out/en/low-energy-controller/link-layer-specification.html), [Android ScanResult](https://developer.android.com/reference/android/bluetooth/le/ScanResult), [Java BigInteger.toByteArray](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html#toByteArray()). Сопоставлены с S28–S30 и закрытыми журналами наблюдения.
+
+### BT-1A · 15.12.2026
+
+Официальные контракты Windows просмотрены при проверке допуска. Подключение, пределы ожидания и освобождение ссылок. [GATT Client](https://learn.microsoft.com/en-us/windows/apps/develop/devices-sensors/gatt-client), [GattDeviceService.Close](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.genericattributeprofile.gattdeviceservice.close). Происхождение атрибутов и согласованный MTU. [BluetoothCacheMode](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.bluetoothcachemode), [GattSession.MaxPduSizeChanged](https://learn.microsoft.com/en-us/uwp/api/windows.devices.bluetooth.genericattributeprofile.gattsession.maxpdusizechanged).
